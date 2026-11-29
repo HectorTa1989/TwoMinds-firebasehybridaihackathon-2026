@@ -1,0 +1,18 @@
+/* Development mock only. Imported by mock.ts, so it never reaches a production build. */
+
+.mock-banner {
+  background: #fff3b0;
+  color: #111;
+  border: 3px dashed #c00;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+
+.mock-banner select {
+  font: inherit;
+  margin-left: 6px;
+}
+
+.mock-field {
+  font-size: 0.875rem;
+}
