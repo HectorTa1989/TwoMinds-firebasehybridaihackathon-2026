@@ -1,0 +1,27 @@
+{
+  "frames": [
+    {
+      "name": "01-home"
+    },
+    {
+      "name": "02-judge"
+    },
+    {
+      "name": "03-cloud-only"
+    },
+    {
+      "name": "04-consent"
+    },
+    {
+      "name": "05-result"
+    },
+    {
+      "name": "06-details"
+    },
+    {
+      "name": "07-hud"
+    }
+  ],
+  "hud": "0 device calls · 1 cloud call · 773 KB out",
+  "mode": "live-cloud"
+}

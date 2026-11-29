@@ -1,0 +1,47 @@
+import { chromium } from 'file:///D:/Hackathon/Firebase%20Hybrid%20AI/Deadzone/node_modules/playwright/index.mjs';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+const out = resolve('demo/video/capture');
+await mkdir(out, { recursive: true });
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const context = await browser.newContext({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+const page = await context.newPage();
+page.on('console', (msg) => { if (msg.type() === 'error') console.error('browser:', msg.text()); });
+page.on('pageerror', (err) => console.error('page:', err.message));
+const frames = [];
+async function snap(name, selector, caption) {
+  if (selector) await page.locator(selector).first().scrollIntoViewIfNeeded();
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: resolve(out, `${name}.png`) });
+  frames.push({ name, caption });
+  console.log(name, caption);
+}
+await page.goto('http://127.0.0.1:5175/?mock=1', { waitUntil: 'networkidle' });
+await page.locator('.hero h1').waitFor();
+await snap('01-home', '.hero h1', 'Two readings. One clearer decision.');
+await page.getByRole('button', { name: 'Medical bill' }).first().click();
+await page.getByRole('heading', { name: 'Read on your device' }).waitFor();
+await snap('02-device', '.summary', 'First read on this device · 0 bytes sent');
+await page.locator('.hud-bar').click();
+await snap('03-hud', '.hud', 'Inference HUD shows where each call ran');
+await page.locator('.hud-bar').click();
+await page.getByRole('button', { name: 'Get a second opinion from the cloud model' }).click();
+await page.getByRole('heading', { name: 'Review what leaves this device' }).waitFor();
+await page.locator('.sheet-foot button.btn-primary').waitFor({ state: 'visible' });
+await snap('04-consent', '.sheet-head', 'Review the exact payload before sending');
+await page.locator('.sheet-foot button.btn-primary').click();
+await page.getByText('worth double-checking').first().waitFor();
+await snap('05-score', '.summary', 'The two readings are compared field by field');
+await snap('06-diff', '.field-disagree', 'Differences include both values and evidence');
+await page.getByRole('button', { name: 'Write questions and a summary' }).click();
+await page.getByRole('heading', { name: 'Review the second request' }).waitFor();
+await snap('07-questions-consent', '.sheet-head', 'A separate request needs separate approval');
+await page.getByRole('button', { name: 'Write on this device (0 bytes)' }).click();
+await page.locator('.qlist li').first().waitFor();
+await snap('08-questions', '.questions', 'Practical questions to ask the biller');
+await snap('09-summary', '.summary-doc', 'Plain language summary you can copy');
+await page.locator('.hud-bar').click();
+await snap('10-final-hud', '.hud', 'Device and cloud calls remain visible');
+await writeFile(resolve(out, 'manifest.json'), JSON.stringify(frames, null, 2));
+await browser.close();

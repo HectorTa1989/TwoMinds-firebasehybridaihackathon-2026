@@ -1,0 +1,42 @@
+[
+  {
+    "name": "01-home",
+    "caption": "Two readings. One clearer decision."
+  },
+  {
+    "name": "02-device",
+    "caption": "First read on this device · 0 bytes sent"
+  },
+  {
+    "name": "03-hud",
+    "caption": "Inference HUD shows where each call ran"
+  },
+  {
+    "name": "04-consent",
+    "caption": "Review the exact payload before sending"
+  },
+  {
+    "name": "05-score",
+    "caption": "The two readings are compared field by field"
+  },
+  {
+    "name": "06-diff",
+    "caption": "Differences include both values and evidence"
+  },
+  {
+    "name": "07-questions-consent",
+    "caption": "A separate request needs separate approval"
+  },
+  {
+    "name": "08-questions",
+    "caption": "Practical questions to ask the biller"
+  },
+  {
+    "name": "09-summary",
+    "caption": "Plain language summary you can copy"
+  },
+  {
+    "name": "10-final-hud",
+    "caption": "Device and cloud calls remain visible"
+  }
+]
