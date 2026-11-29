@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Synthetic sample: insurance letter</title>
+<style>
+{{COMMON}}
+.letter { font-family: 'SampleSerif', Georgia, serif; font-size: 14.5px; line-height: 1.42; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #5b2a86; padding-bottom: 10px; }
+.head h1 { margin: 0; font: 800 23px Arial, Helvetica, 'Liberation Sans', sans-serif; color: #5b2a86; letter-spacing: -.01em; }
+.head p { margin: 2px 0 0; font: 12px Arial, Helvetica, sans-serif; color: #555; }
+.head .nt { font: 800 12.5px Arial, Helvetica, sans-serif; letter-spacing: .08em; color: #5b2a86; margin-right: 92px; padding-bottom: 4px; white-space: nowrap; }
+.ref { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 14px; margin: 14px 0 10px; font: 13px Arial, Helvetica, 'Liberation Sans', sans-serif; }
+.ref small { display: block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #6a665d; }
+p { margin: 0 0 9px; }
+.dec { background: #f3ecf8; border-left: 5px solid #5b2a86; padding: 9px 14px; margin: 10px 0; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; font: 13px Arial, Helvetica, 'Liberation Sans', sans-serif; margin: 6px 0 0; }
+th { text-align: left; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: #6a665d; padding: 5px 6px; border-bottom: 2px solid #5b2a86; }
+td { padding: 8px 6px; border-bottom: 1px solid #ddd8cc; vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 800; font-size: 15px; border-top: 2px solid #5b2a86; border-bottom: 0; }
+.codes { font: 12px/1.4 Arial, Helvetica, 'Liberation Sans', sans-serif; color: #444; margin: 8px 0 12px; }
+.appeal { border: 1.5px solid #5b2a86; padding: 10px 14px; margin: 12px 0; }
+.appeal h3 { margin: 0 0 4px; font: 800 12px Arial, Helvetica, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #5b2a86; }
+/* A coffee cup has been set down on the middle of the page. */
+.ring { position: absolute; z-index: 5; left: 520px; top: 352px; width: 230px; height: 230px; border-radius: 50%; border: 9px solid rgba(116, 66, 20, .26); box-shadow: inset 0 0 22px rgba(116, 66, 20, .22); background: radial-gradient(circle at 55% 55%, rgba(150, 95, 40, .30), rgba(150, 95, 40, .10) 62%, rgba(150, 95, 40, 0) 72%); filter: blur(1.6px); transform: rotate(8deg); }
+.ring::after { content: ''; position: absolute; inset: -12px; border-radius: 50%; border: 3px solid rgba(116, 66, 20, .14); filter: blur(1px); }
+.stain-digit { filter: blur(1.6px); opacity: .6; }
+</style></head><body>
+<div class="page"><div class="tag">SYNTHETIC SAMPLE · FICTIONAL</div><div class="wm"><span>SYNTHETIC SAMPLE</span></div>
+<div class="sheet letter">
+  <div class="head">
+    <div><h1>Example Health Plan</h1><p>Claims Department, PO Box 0000, Anytown, ST 12345<br>Member services <span style="white-space:nowrap">1-800-555-0123</span></p></div>
+    <div class="nt">NOTICE OF CLAIM DECISION</div>
+  </div>
+  <div class="ref">
+    <div><small>Letter date</small>November 9, 2026</div>
+    <div><small>Member</small>Casey Sample</div>
+    <div><small>Member ID</small>SAMPLE-ID-778812</div>
+    <div><small>Claim number</small>CLM-2026-0004417</div>
+    <div><small>Date of service</small>10/09/2026</div>
+    <div><small>Provider</small>Anytown Sample Imaging</div>
+  </div>
+  <p>Dear Casey Sample,</p>
+  <p>We reviewed the claim above. Some services were not approved for payment under your plan. This letter explains what we decided and what you can do if you disagree.</p>
+  <div class="dec">Decision: partly denied. Prior authorization was not on file for the imaging services (reason code N54).</div>
+  <table>
+    <thead><tr><th style="width:84px">Service date</th><th>Service</th><th style="width:62px">Code</th><th class="n" style="width:84px">Billed</th><th style="width:76px">Decision</th><th class="n" style="width:104px">You may owe</th></tr></thead>
+    <tbody>
+      <tr><td>10/09/2026</td><td>Office visit, established patient</td><td>99214</td><td class="n">$240.00</td><td>Approved</td><td class="n">$40.00</td></tr>
+      <tr><td>10/09/2026</td><td>MRI lumbar spine without contrast</td><td>72148</td><td class="n">$1,980.00</td><td>Denied</td><td class="n">$1,<span class="stain-digit">9</span>80.00</td></tr>
+      <tr><td>10/09/2026</td><td>MRI lumbar spine without contrast</td><td>72148</td><td class="n">$1,980.00</td><td>Denied</td><td class="n">$1,<span class="stain-digit">9</span>80.00</td></tr>
+      <tr><td>10/09/2026</td><td>Therapeutic exercise, 15 min</td><td>97110</td><td class="n">$320.00</td><td>Approved</td><td class="n">$64.00</td></tr>
+      <tr class="total"><td colspan="5">Total you may owe</td><td class="n">$4,0<span class="stain-digit">6</span>4.00</td></tr>
+    </tbody>
+  </table>
+  <p class="codes">N54: The service needed prior authorization and none was found. If your doctor obtained approval, send us the authorization number and we will review the claim again.</p>
+  <div class="appeal">
+    <h3>Your right to appeal</h3>
+    <p style="margin:0">You have 180 days from the date of this letter to ask for an appeal, in writing or by calling member services. Include your member ID, the claim number and any records from your doctor. We will answer within 30 days of receiving a complete appeal. You may also ask for an independent external review after our decision.</p>
+  </div>
+  <p style="margin:0">Sincerely,<br>Claims Review Team, Example Health Plan</p>
+  <div class="ring"></div>
+</div>
+<div class="note">Synthetic sample made for the TwoMinds demo. The plan, member, codes, amounts and dates are invented. A stain covers some figures on purpose.</div>
+</div></body></html>

@@ -1,0 +1,28 @@
+@font-face { font-family: 'SampleSerif'; src: url({{SERIF}}) format('woff2'); font-weight: 200 900; font-style: normal; }
+@font-face { font-family: 'SampleSerif'; src: url({{SERIF_ITALIC}}) format('woff2'); font-weight: 200 900; font-style: italic; }
+@font-face { font-family: 'SampleHand'; src: url({{HAND}}) format('woff2'); font-weight: 700; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #d9d6cf; }
+body { width: 800px; height: 1040px; }
+
+/* The sheet is a hair off square, like a photo of paper on a table. */
+.page {
+  position: relative; width: 800px; height: 1040px; overflow: hidden;
+  background: #faf7f0;
+  color: #1c1b19;
+}
+.sheet { position: absolute; inset: 0; transform: rotate(-0.35deg) scale(1.005); transform-origin: 50% 50%; padding: 40px 46px; }
+
+/* Every sample says, in two places, that it is not a real document. */
+.tag { position: absolute; top: 0; right: 0; z-index: 9; background: #b3261e; color: #fff; font: 700 11px/1 Arial, Helvetica, 'Liberation Sans', sans-serif; letter-spacing: .08em; padding: 7px 14px; }
+.wm { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; pointer-events: none; }
+.wm span { transform: rotate(-32deg); font: 800 66px/1 Arial, Helvetica, 'Liberation Sans', sans-serif; color: rgba(179, 38, 30, .085); letter-spacing: .05em; white-space: nowrap; }
+.note { position: absolute; left: 46px; right: 46px; bottom: 14px; z-index: 9; font: 11px/1.3 Arial, Helvetica, 'Liberation Sans', sans-serif; color: #7a766e; border-top: 1px solid #d8d3c8; padding-top: 6px; }
+
+/* Smudge: a digit that has been rubbed. The reader can see a digit was there, not which one. */
+.smudge { position: relative; display: inline-block; }
+.smudge b { font-weight: inherit; filter: blur(1.7px); opacity: .62; }
+.smudge::after { content: ''; position: absolute; left: -9px; right: -9px; top: -7px; bottom: -6px; background: radial-gradient(ellipse at 50% 55%, rgba(70, 60, 50, .38), rgba(70, 60, 50, 0) 72%); filter: blur(3px); }
+
+.hand { font-family: 'SampleHand', cursive; font-weight: 700; color: #1b3a9c; }

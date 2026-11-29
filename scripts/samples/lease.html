@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Synthetic sample: lease</title>
+<style>
+{{COMMON}}
+.lease { font-family: 'SampleSerif', Georgia, serif; font-size: 15.5px; line-height: 1.46; }
+h1 { margin: 0; text-align: center; font-size: 25px; letter-spacing: .06em; font-weight: 700; }
+.sub { text-align: center; margin: 4px 0 14px; font-size: 13px; color: #555; font-style: italic; }
+.rule { border-top: 2px solid #1c1b19; border-bottom: 1px solid #1c1b19; height: 5px; margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; margin-bottom: 12px; }
+.grid p { margin: 0; } .grid small { display: block; font: 700 10.5px Arial, Helvetica, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #6a665d; }
+ol { margin: 0; padding: 0; list-style: none; counter-reset: c; }
+ol li { counter-increment: c; margin: 0 0 7px; padding-left: 26px; position: relative; text-align: justify; hyphens: auto; }
+ol li::before { content: counter(c) '.'; position: absolute; left: 0; font-weight: 700; }
+ol li b { font-weight: 700; }
+.rent { position: relative; display: inline-block; margin-right: 4px; }
+/* A pen line through the printed rent, drawn slightly off level the way a hand does it. */
+.rent s { text-decoration: none; position: relative; }
+.rent s::after { content: ''; position: absolute; left: -3px; right: -4px; top: 52%; height: 2.5px; background: #1b3a9c; transform: rotate(-3deg); border-radius: 2px; opacity: .85; }
+.rent .hand { position: absolute; left: 4px; top: -22px; font-size: 25px; white-space: nowrap; transform: rotate(-4deg); }
+.rent .ini { position: absolute; left: 128px; top: -17px; font-size: 15px; white-space: nowrap; transform: rotate(-3deg); }
+.sign { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 18px; }
+.sign div { border-top: 1px solid #1c1b19; padding-top: 4px; font-size: 12.5px; position: relative; }
+.sign .hand { position: absolute; left: 6px; top: -30px; font-size: 27px; }
+</style></head><body>
+<div class="page"><div class="tag">SYNTHETIC SAMPLE · FICTIONAL</div><div class="wm"><span>SYNTHETIC SAMPLE</span></div>
+<div class="sheet lease">
+  <h1>RESIDENTIAL LEASE AGREEMENT</h1>
+  <p class="sub">Key terms and standard conditions</p>
+  <div class="rule"></div>
+  <div class="grid">
+    <p><small>Landlord</small>Maple Court Sample Properties LLC</p>
+    <p><small>Tenant</small>Jordan Example</p>
+    <p><small>Premises</small>Unit 4B, 100 Example Avenue, Anytown, ST 12345</p>
+    <p><small>Term begins</small>02/03/2027, for 12 months</p>
+  </div>
+  <ol>
+    <li><b>Rent.</b> Tenant shall pay monthly rent of <span class="rent"><s>$1,850.00</s><span class="hand">$1,950.00</span><span class="hand ini">J.E. 10/30</span></span>&nbsp; per month, in advance, on or before the 1st day of each month, to the Landlord by bank transfer or check.</li>
+    <li><b>Security deposit.</b> Tenant shall pay a security deposit of $1,850.00, equal to one month's rent, before receiving keys. The deposit will be returned within 30 days after Tenant moves out, less any lawful deductions for damage beyond normal wear.</li>
+    <li><b>Late charge.</b> If rent is not received by the 3rd day of the month, Tenant shall pay a late charge of 5% of the monthly rent, plus $10.00 for each further day rent remains unpaid.</li>
+    <li><b>Automatic renewal.</b> This lease renews automatically for successive terms of 12 months unless either party gives written notice at least 60 days before the end of the then-current term. Rent for a renewal term may be increased by up to 8%.</li>
+    <li><b>Early termination.</b> If Tenant ends this lease before the term ends, Tenant shall pay an early termination fee equal to two months' rent and remains responsible for rent until the Premises are re-let.</li>
+    <li><b>Pets.</b> No pets without written consent. An approved pet carries a non-refundable fee of $300.00 and additional rent of $35.00 per month per pet.</li>
+    <li><b>Utilities.</b> Tenant pays electricity, gas and internet. Landlord pays water, sewer and trash, but may bill Tenant for usage above 4,000 gallons per month.</li>
+    <li><b>Entry.</b> Landlord may enter the Premises with 24 hours' notice for repairs and inspections, and at any time in an emergency.</li>
+    <li><b>Joint liability.</b> If more than one person signs as Tenant, each is responsible for the full rent and all other obligations under this lease.</li>
+    <li><b>Entire agreement.</b> This lease is the whole agreement. Changes must be in writing and initialed by both parties.</li>
+  </ol>
+  <div class="sign">
+    <div><span class="hand">Jordan Example</span>Tenant signature &nbsp;&nbsp; Date: 10/30/2026</div>
+    <div><span class="hand">P. Landlord</span>Landlord signature &nbsp;&nbsp; Date: 10/31/2026</div>
+  </div>
+</div>
+<div class="note">Synthetic sample made for the TwoMinds demo. The landlord, tenant, address, amounts and dates are invented. The rent was corrected by hand on purpose.</div>
+</div></body></html>

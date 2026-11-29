@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Synthetic sample: medical bill</title>
+<style>
+{{COMMON}}
+.stmt { font-family: Arial, Helvetica, 'Liberation Sans', sans-serif; font-size: 14px; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #0f3d5e; padding-bottom: 14px; }
+.org { display: flex; gap: 14px; align-items: center; }
+.logo { width: 54px; height: 54px; border-radius: 10px; background: #0f3d5e; color: #fff; font: 800 22px/54px Arial, sans-serif; text-align: center; }
+.org h1 { margin: 0; font-size: 22px; color: #0f3d5e; letter-spacing: -.01em; }
+.org p { margin: 3px 0 0; font-size: 12px; color: #555; }
+.title { font-weight: 800; font-size: 14px; letter-spacing: .1em; color: #0f3d5e; padding-top: 22px; margin-right: 88px; white-space: nowrap; }
+.meta { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin-top: 18px; border: 1px solid #c9c4b8; }
+.meta div { padding: 9px 12px; border-right: 1px solid #c9c4b8; border-bottom: 1px solid #c9c4b8; }
+.meta div:nth-child(3n) { border-right: 0; } .meta div:nth-last-child(-n+3) { border-bottom: 0; }
+.meta small { display: block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #6a665d; margin-bottom: 3px; }
+.meta strong { font-size: 15px; }
+h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #0f3d5e; margin: 22px 0 6px; }
+table.items { width: 100%; border-collapse: collapse; }
+table.items th { text-align: left; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #6a665d; padding: 6px 8px; border-bottom: 2px solid #0f3d5e; }
+table.items td { padding: 9px 8px; border-bottom: 1px solid #ddd8cc; vertical-align: top; }
+table.items td.num, table.items th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.items td small { display: block; color: #6a665d; font-size: 11.5px; margin-top: 1px; }
+.sum { margin: 14px 0 0 auto; width: 400px; font-variant-numeric: tabular-nums; }
+.sum div { display: flex; justify-content: space-between; padding: 6px 8px; border-bottom: 1px solid #ddd8cc; }
+.sum .resp { font-weight: 800; font-size: 17px; border-bottom: 0; border-top: 2px solid #0f3d5e; padding-top: 10px; }
+.sum small { color: #6a665d; }
+.due { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; background: #e8f0f6; border: 2px solid #0f3d5e; padding: 14px 18px; }
+.due .lab { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #0f3d5e; font-weight: 700; }
+.due .amt { font-size: 32px; font-weight: 800; color: #0f3d5e; font-variant-numeric: tabular-nums; }
+.due .by { text-align: right; font-size: 13px; }
+.fine { margin: 14px 0 0; font-size: 11.5px; line-height: 1.45; color: #444; }
+.tear { margin-top: 16px; border-top: 2px dashed #8d887c; padding-top: 10px; display: flex; justify-content: space-between; font-size: 12.5px; color: #333; }
+.tear .blank { display: inline-block; width: 150px; border-bottom: 1px solid #555; }
+/* A thumb has dragged across the lower right of the page. */
+.thumb { position: absolute; z-index: 5; right: 92px; top: 612px; width: 250px; height: 150px; transform: rotate(-14deg); background: radial-gradient(ellipse at 50% 50%, rgba(80, 70, 60, .34), rgba(80, 70, 60, .14) 55%, rgba(80, 70, 60, 0) 75%); filter: blur(5px); }
+</style></head><body>
+<div class="page"><div class="tag">SYNTHETIC SAMPLE · FICTIONAL</div><div class="wm"><span>SYNTHETIC SAMPLE</span></div>
+<div class="sheet stmt">
+  <div class="top">
+    <div class="org"><div class="logo">NS</div><div><h1>Northfield Sample Hospital</h1><p>400 Example Parkway, Anytown, ST 12345<br>Billing office <span style="white-space:nowrap">1-800-555-0142</span></p></div></div>
+    <div class="title">PATIENT STATEMENT</div>
+  </div>
+  <div class="meta">
+    <div><small>Statement date</small><strong>11/02/2026</strong></div>
+    <div><small>Account number</small><strong>SAMPLE-0012345</strong></div>
+    <div><small>Payment due</small><strong>12/01/2026</strong></div>
+    <div><small>Patient</small><strong>Alex Sample</strong></div>
+    <div><small>Guarantor</small><strong>Alex Sample</strong></div>
+    <div><small>Date of service</small><strong>03/04/2026</strong></div>
+  </div>
+  <h2>Charges for this visit</h2>
+  <table class="items">
+    <thead><tr><th style="width:92px">Date</th><th>Description</th><th style="width:70px">Code</th><th class="num" style="width:110px">Charges</th></tr></thead>
+    <tbody>
+      <tr><td>03/04/2026</td><td>Emergency department visit, level 3<small>Dr. P. Example</small></td><td>99283</td><td class="num">$1,150.00</td></tr>
+      <tr><td>03/04/2026</td><td>Laboratory: comprehensive metabolic panel</td><td>80053</td><td class="num">$45.00</td></tr>
+      <tr><td>03/04/2026</td><td>Laboratory: comprehensive metabolic panel</td><td>80053</td><td class="num">$45.00</td></tr>
+      <tr><td>03/04/2026</td><td>Radiology: chest X-ray, 2 views</td><td>71046</td><td class="num">$220.00</td></tr>
+    </tbody>
+  </table>
+  <div class="sum">
+    <div><span>Total charges</span><span>$1,460.00</span></div>
+    <div><span>Insurance adjustment</span><span>-$310.00</span></div>
+    <div><span>Insurance payment <small>(applied to your deductible)</small></span><span>$0.00</span></div>
+    <div class="resp"><span>Patient responsibility</span><span>$1,1<span class="smudge"><b>5</b></span>0.00</span></div>
+  </div>
+  <div class="due">
+    <div><div class="lab">Amount due now</div><div class="amt">$1,1<span class="smudge"><b>5</b></span>0.00</div></div>
+    <div class="by">Please pay by<br><strong>12/01/2026</strong></div>
+  </div>
+  <p class="fine">Balances not paid within 30 days of the due date may be referred to a collection agency. A service charge of 1.5% per month may be added to past-due balances. If you have questions about your insurance benefits, contact your plan. Financial assistance may be available: call the billing office.</p>
+  <div class="tear"><span>Detach and return with payment &nbsp; Account SAMPLE-0012345</span><span>Amount enclosed: $<span class="blank"></span></span></div>
+  <div class="thumb"></div>
+</div>
+<div class="note">Synthetic sample made for the TwoMinds demo. The hospital, person, codes, amounts and dates are invented. Some details are deliberately hard to read.</div>
+</div></body></html>
