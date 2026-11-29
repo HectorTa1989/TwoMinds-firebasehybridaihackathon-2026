@@ -1,0 +1,42 @@
+rules_version = '2';
+
+// TwoMinds stores one kind of document: a person's structured results, under their own user id.
+// Nothing else is readable or writable. The page images and PDFs are never stored anywhere.
+//
+// The key list in hasOnly() must match SAVED_KEYS in src/core/save.ts. test/rules.test.ts checks it.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /users/{uid}/analyses/{id} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+
+      function validNew(d) {
+        return d.keys().hasOnly(['v', 'createdAt', 'documentType', 'pageCount', 'promptVersion', 'cloudModel', 'tolerance', 'redacted', 'agreement', 'pages', 'questions'])
+          && d.keys().hasAll(['v', 'createdAt', 'documentType', 'pageCount', 'promptVersion', 'cloudModel', 'tolerance', 'redacted', 'agreement', 'pages', 'questions'])
+          && d.v == 1
+          && d.createdAt == request.time
+          && d.documentType is string && d.documentType.size() <= 40
+          && d.pageCount is int && d.pageCount >= 1 && d.pageCount <= 12
+          && d.pages is list && d.pages.size() == d.pageCount
+          && d.promptVersion is string && d.promptVersion.size() <= 16
+          && (d.cloudModel == null || (d.cloudModel is string && d.cloudModel.size() <= 64))
+          && d.tolerance is number && d.tolerance >= 0 && d.tolerance <= 50
+          && d.redacted is bool
+          && d.agreement is map
+          && (d.questions == null || d.questions is map);
+      }
+
+      allow read: if isOwner();
+      allow create: if isOwner() && validNew(request.resource.data);
+      // Saved results are immutable. To change one, delete it and save again.
+      allow update: if false;
+      allow delete: if isOwner();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

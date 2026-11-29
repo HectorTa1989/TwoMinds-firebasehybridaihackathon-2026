@@ -1,0 +1,24 @@
+{
+  "parameters": {
+    "disagreement_tolerance": {
+      "defaultValue": { "value": "0.01" },
+      "valueType": "NUMBER",
+      "description": "Largest difference between two readings of an amount, in currency units, that still counts as the same amount. 0.01 is one cent. The app clamps this to 0-50."
+    },
+    "prompt_version": {
+      "defaultValue": { "value": "v1" },
+      "valueType": "STRING",
+      "description": "Which extraction prompt both models receive: v1 or v2. Unknown values fall back to v1."
+    },
+    "cloud_model": {
+      "defaultValue": { "value": "gemini-3.5-flash-lite" },
+      "valueType": "STRING",
+      "description": "Model name used for the cloud reading (Pass B) and for the questions step. Any model your Firebase project can call."
+    },
+    "cloud_pass_enabled": {
+      "defaultValue": { "value": "true" },
+      "valueType": "BOOLEAN",
+      "description": "Kill switch. Set to false to stop every cloud call. Reading on the device keeps working."
+    }
+  }
+}
