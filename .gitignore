@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.firebase/
+.firebaserc
+*.log
+.DS_Store
+coverage/
+# Never commit App Check debug tokens or service accounts
+*debug-token*
+serviceAccount*.json
+# Local Playwright output
+test-results/
